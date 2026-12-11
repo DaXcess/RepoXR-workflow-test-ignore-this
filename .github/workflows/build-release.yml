@@ -42,7 +42,7 @@ jobs:
           fi
 
           ./.github/scripts/changelog.sh "$VERSION" > notes.md
-          if ! grep -q '[&[:space:]]' noted.md; then
+          if ! grep -q '[&[:space:]]' notes.md; then
             echo "::error::CHANGELOG.md missing entry for version $VERSION"
             exit 1
           fi
