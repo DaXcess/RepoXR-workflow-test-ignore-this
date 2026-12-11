@@ -9,6 +9,9 @@ on:
       version-suffix:
         type: string
         default: ""
+      artifact-name:
+        type: string
+        default: ""
       sign:
         type: boolean
         default: false
@@ -35,7 +38,7 @@ jobs:
       SUFFIX: ${{ inputs.version-suffix }}
     outputs:
       version: ${{ steps.vars.outputs.version }}
-      artifact-name: RepoXR-${{ steps.vars.outputs.version }}
+      artifact-name: ${{ inputs.artifact-name || format('RepoXR-{0}', steps.vars.outputs.version) }}
       artifact-id: ${{ steps.upload.outputs.artifact-id }}
 
     steps:
@@ -94,7 +97,7 @@ jobs:
         id: upload
         uses: actions/upload-artifact@v7
         with:
-          name: RepoXR-${{ steps.vars.outputs.version }}
+          name: ${{ inputs.artifact-name || format('RepoXR-{0}', steps.vars.outputs.version) }}
           path: ./package
 
       - name: Upload symbols artifact
