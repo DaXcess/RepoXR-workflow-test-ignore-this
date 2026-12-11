@@ -1,6 +1,20 @@
 name: Build RepoXR
 
 on:
+  workflow_dispatch: 
+    inputs:
+      configuration:
+        type: string
+        default: Debug
+      version-suffix:
+        type: string
+        default: ""
+      sign:
+        type: boolean
+        default: false
+      upload-symbols:
+        type: boolean
+        default: false
   workflow_call:
     inputs:
       configuration:
