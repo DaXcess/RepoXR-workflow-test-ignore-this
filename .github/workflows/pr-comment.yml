@@ -39,7 +39,7 @@ jobs:
           **Version:** \`${NAME#RepoXR-}\`  
           **Commit:** ${SHA:0:7}
           
-          > ⚠️ This build is automatically generated and has not been checked for malicious changes. Run at your own risk!
+          > ⚠️ This build was automatically generated and may not have been checked for malicious changes. Run at your own risk!
           
           📦 [Download $NAME.zip](https://github.com/$REPO/actions/runs/$RUN_ID/artifacts/$ID)
           📜 [Workflow run]($RUN_URL)
