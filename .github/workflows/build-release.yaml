@@ -3,8 +3,6 @@ name: Build Release
 on:
   push:
     branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
 
 jobs:
   build:
@@ -38,7 +36,6 @@ jobs:
         run: dotnet pack -p:Version='${{ steps.vars.outputs.version }}' -c Release
 
       - name: Upload NuGet package
-        if: github.event_name == 'push'
         run: |
           dotnet nuget push bin/Release/*.nupkg --api-key "$NUGET_TOKEN" --source https://nuget.daxcess.io/v3/index.json
         env:
@@ -78,14 +75,12 @@ jobs:
           mv ./package/manifest_new.json ./package/manifest.json
 
       - name: Upload package artifact
-        if: github.event_name == 'push'
         uses: actions/upload-artifact@v7
         with:
           name: RepoXR-${{ steps.vars.outputs.version }}
           path: ./package
 
       - name: Upload symbols artifact
-        if: github.event_name == 'push'
         uses: actions/upload-artifact@v7
         with:
           name: RepoXR.pdb
