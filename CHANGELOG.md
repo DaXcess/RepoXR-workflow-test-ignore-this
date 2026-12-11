@@ -1,5 +1,7 @@
 # 1.2.3
 
+> Yay automatic releases
+
 **Changes**:
 - The verbose logging option has been renamed and will now also try to load debug symbols
 
