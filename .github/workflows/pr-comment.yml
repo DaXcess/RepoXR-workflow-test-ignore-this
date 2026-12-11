@@ -33,10 +33,8 @@ jobs:
           NAME=$(cat name); [[ -z "$NAME" || "$NAME" =~ ^RepoXR-[0-9A-Za-z.+-]+$ ]] || exit 1
           ID=$(cat id);     [[ -z "$ID" || "$ID" =~ ^[0-9]+$ ]] || exit 1
 
-          MARKER="<!-- pr-auto-build -->"
           if [ "$CONCLUSION" = "success" ] && [ -n "$ID" ]; then
             cat > body.md << EOF
-          $MARKER
           ## ✅ Build succeeded
           **Version:** \`${NAME#RepoXR-}\`  
           **Commit:** ${SHA:0:7}
@@ -47,16 +45,9 @@ jobs:
           EOF
           else
             cat > body.md << EOF
-          $MARKER
           ## ❌ Build failed
           Commit ${SHA:0:7}: [workflow run]($RUN_URL).
           EOF
           fi
 
-          CID=$(gh api "repos/$REPO/issues/$PR/comments" --paginate \
-            --jq ".[] | select(.body | startswith(\"$MARKER\")) | .id" | head -n1)
-          if [ -n "$CID" ]; then
-            gh api -X PATCH "repos/$REPO/issues/comments/$CID" -F body=@body.md
-          else
-            gh api "repos/$REPO/issues/$PR/comments" -F body=@body.md
-          fi
+          gh api "repos/$REPO/issues/$PR/comments" -F body=@body.md
