@@ -33,7 +33,7 @@ jobs:
           NAME=$(cat name); [[ -z "$NAME" || "$NAME" =~ ^RepoXR-[0-9A-Za-z.+-]+$ ]] || exit 1
           ID=$(cat id);     [[ -z "$ID" || "$ID" =~ ^[0-9]+$ ]] || exit 1
 
-          MARKER="<!-- pr-auto-build -->
+          MARKER="<!-- pr-auto-build -->"
           if [ "$CONCLUSION" = "success" ] && [ -n "$ID" ]; then
             cat > body.md << EOF
           $MARKER
@@ -46,7 +46,7 @@ jobs:
           > ⚠️ This build is automatically generated and has not been checked for malicious changes. Run at your own risk!
           EOF
           else
-            cat > bodu.md << EOF
+            cat > body.md << EOF
           $MARKER
           ## ❌ Build failed
           Commit ${SHA:0:7}: [workflow run]($RUN_URL).
