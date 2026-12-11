@@ -38,10 +38,12 @@ jobs:
           ## ✅ Build succeeded
           **Version:** \`${NAME#RepoXR-}\`  
           **Commit:** ${SHA:0:7}
-
-          📦 [Download \`$NAME\`](https://github.com/$REPO/actions/runs/$RUN_ID/artifacts/$ID) · [Workflow run]($RUN_URL)
-
+          
           > ⚠️ This build is automatically generated and has not been checked for malicious changes. Run at your own risk!
+          
+          📦 [Download $NAME.zip](https://github.com/$REPO/actions/runs/$RUN_ID/artifacts/$ID)
+          📜 [Workflow run]($RUN_URL)
+
           EOF
           else
             cat > body.md << EOF
