@@ -21,6 +21,7 @@ jobs:
           BODY=$(cat <<EOF
           # ❌ Pull Request Blocked
           Your pull request must target the \`dev\` branch, but it is actually targeting the \`main\` branch. Please update your pull request to target the \`dev\` branch instead.
-          EOF)
+          EOF
+          )
           gh pr comment "$PR" -R "$REPO" --body $BODY
           exit 1
