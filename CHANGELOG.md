@@ -1,6 +1,9 @@
-# 1.2.3
+# 1.2.4
 
-> Yay automatic releases
+**Changes**:
+- Swaus at home
+
+# 1.2.3
 
 **Changes**:
 - The verbose logging option has been renamed and will now also try to load debug symbols
