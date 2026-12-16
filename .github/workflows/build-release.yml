@@ -114,8 +114,7 @@ jobs:
           (cd package && zip -r "../RepoXR-$VERSION.zip" .)
           tcli publish \
             --config-path .github/thunderstore.toml \
-            --file "RepoXR-$VERSION.zip" \
-            --package-version "$VERSION"
+            --file "RepoXR-$VERSION.zip"
 
   #nuget:
   #  runs-on: ubuntu-latest
