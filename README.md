@@ -15,7 +15,7 @@ The mod is powered by Unity's OpenXR plugin and is thereby compatible with a wid
 RepoXR is compatible with multiplayer and works in a lobby comprised of both flatscreen **and** VR players. Running this mod without having a VR headset will allow you to see the arm movements of any VR semibots in the same lobby, all while still being compatible with vanilla clients (even if the host is using no mods, though there is a small catch with that).
 
 ### Discord Server
-
+muh
 Facing issues, have some mod (in)compatibility to report or just want to hang out?
 
 You can join the [Discord Server](https://discord.gg/2DxNgpPZUF)!
