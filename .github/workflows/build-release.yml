@@ -16,10 +16,10 @@ jobs:
     uses: ./.github/workflows/build.yml
     with:
       configuration: Release
-      sign: false # Temporary
+      sign: true
       upload-symbols: true
-#    secrets: 
-#      GPG_SIGNING_KEY: ${{ secrets.GPG_SIGNING_KEY }}
+    secrets: 
+      GPG_SIGNING_KEY: ${{ secrets.GPG_SIGNING_KEY }}
 
   preflight:
     needs: build
