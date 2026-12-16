@@ -84,6 +84,39 @@ jobs:
             --notes-file notes.md \
             --target "$GITHUB_SHA"
 
+    thunderstore:
+      needs: [build, preflight]
+      if: needs.preflight.outputs.release == 'true'
+      runs-on: ubuntu-latest
+      environment: thunderstore
+      permissions:
+        contents: read
+      env:
+        VERSION: ${{ needs.build.outputs.version }}
+        TCLI_AUTH_TOKEN: ${{ secrets.THUNDERSTORE_TOKEN }}
+      steps:
+        - uses: actions/checkout@v4
+      
+        - uses: actions/download-artifact@v8
+          with:
+            name: ${{ needs.build.outputs.artifact-name }}
+            path: package
+
+        - uses: actions/setup-dotnet@v4
+          with:
+            dotnet-version: "10.0"
+            
+        - name: Install TCLI
+          run: dotnet tool install -g tcli
+
+        - name: Publish to Thunderstore
+          run: |
+            (cd package && zip -r "../RepoXR-$VERSION.zip" .)
+            tcli publish \
+              --config-path .github/thunderstore.toml \
+              --file "RepoXR-$VERSION.zip" \
+              --package-version "$VERSION"
+
   #nuget:
   #  runs-on: ubuntu-latest
   #  env:
