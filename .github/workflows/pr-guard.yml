@@ -11,8 +11,8 @@ jobs:
   check-target:
     runs-on: ubuntu-latest
     steps:
-      - name: Verify source branch
-        if: github.event.pull_request.head.repo.full_name != github.repository || github.event.pull_request.head.ref != 'dev'
+      - name: Verify target branch
+        if: github.event.pull_request.head.repo.full_name != github.repository && github.event.pull_request.head.ref == 'main'
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
