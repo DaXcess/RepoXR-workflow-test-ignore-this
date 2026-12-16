@@ -20,7 +20,7 @@ jobs:
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
 
-      - name: Post or update comment
+      - name: Post artifact in comment
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
