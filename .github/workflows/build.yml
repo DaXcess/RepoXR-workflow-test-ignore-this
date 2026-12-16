@@ -85,7 +85,7 @@ jobs:
         env:
           GPG_SIGNING_KEY: ${{ secrets.GPG_SIGNING_KEY }}
         run: |
-          echo -n "$GPG_SIGNING_KEY" | base64 --decode | gpg --import
+          echo -n "$GPG_SIGNING_KEY" | gpg --import
           for f in ./package/BepInEx/plugins/RepoXR/RepoXR.dll ./package/BepInEx/patchers/RepoXR/RepoXR.Preload.dll; do
             gpg --output "$f.sig" --detach-sig "$f"
           done
