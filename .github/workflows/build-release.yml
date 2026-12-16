@@ -49,28 +49,43 @@ jobs:
 
           echo "release=true" >> "$GITHUB_OUTPUT"
 
-  github-release:
+  deploy:
     needs: [build, preflight]
     if: needs.preflight.outputs.release == 'true'
     runs-on: ubuntu-latest
-    environment: github-release
+    environment: release
     permissions:
       contents: write
     env:
       VERSION: ${{ needs.build.outputs.version }}
       GH_TOKEN: ${{ github.token }}
+      TCLI_AUTH_TOKEN: ${{ secrets.THUNDERSTORE_TOKEN }}
+      NUGET_TOKEN: ${{ secrets.NUGET_TOKEN }}
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/download-artifact@v8
         with:
           name: ${{ needs.build.outputs.artifact-name }}
-          path: package
+          skip-decompress: true
 
       - uses: actions/download-artifact@v8
         with:
           name: RepoXR.pdb
           path: symbols
+
+      - name: Install .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0"
+
+      - name: Install TCLI
+        run: dotnet tool install -g tcli
+
+      - name: DEBUG STUFF
+        run: |
+          ls -al
+          exit 1
 
       - name: Create GitHub release
         run: |
