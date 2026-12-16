@@ -1,0 +1,9 @@
+[config]
+schemaVersion = "0.0.1"
+
+[publish]
+repository = "https://titan.daxcess.io"
+communities = ["repo"]
+
+[publish.categories]
+repo = ["clientside", "misc", "mods"]
